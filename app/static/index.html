@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TransitIQ · Consignment Risk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F4C81'/%3E%3Cpath d='M9 22 14 14 18 18 23 9' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#0F4C81"/><path d="M9 22 14 14 18 18 23 9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <div><div class="brand-name">TransitIQ</div><div class="brand-sub">Consignment risk intelligence</div></div>
+    </div>
+    <div class="company" id="company"><span class="company-mark">··</span><div><div class="company-name">Loading…</div><div class="company-team"></div></div></div>
+    <nav class="nav">
+      <a href="#overview" data-view="overview" class="nav-item active"><span class="nav-ico">▦</span>Overview</a>
+      <a href="#consignments" data-view="consignments" class="nav-item"><span class="nav-ico">☷</span>Consignments<span class="nav-count" id="nav-count"></span></a>
+      <a href="#actions" data-view="actions" class="nav-item"><span class="nav-ico">✓</span>Recommended actions<span class="nav-count" id="nav-actions"></span></a>
+      <a href="#workflow" data-view="workflow" class="nav-item"><span class="nav-ico">⟳</span>Intelligent workflow<span class="nav-count" id="nav-workflow"></span></a>
+      <a href="#whatif" data-view="whatif" class="nav-item"><span class="nav-ico">⌕</span>What-if analysis</a>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="model-pill" id="model-pill"><span class="dot"></span><span>Connecting…</span></div>
+      <div class="sidebar-meta" id="sidebar-meta"></div>
+      <button class="link small" id="btn-reset" title="Restore the original demo consignments">Reset demo data</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1 class="page-title" id="page-title">Overview</h1>
+        <div class="page-sub" id="page-sub"></div>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn btn-secondary" href="/api/export.csv">Export CSV</a>
+        <button class="btn btn-primary" id="btn-new">+ New consignment</button>
+      </div>
+    </header>
+
+    <!-- OVERVIEW -->
+    <section class="view active" id="view-overview">
+      <div class="kpi-grid" id="kpi-grid"></div>
+
+      <div class="card globe-card">
+        <div class="globe-stage" id="globe-stage">
+          <div class="globe-grid" aria-hidden="true"></div>
+          <div id="globe" class="globe-canvas" aria-label="3D globe of consignment routes and risk hotspots"></div>
+          <div class="globe-head">
+            <div class="live"><span class="live-dot"></span>Live</div>
+            <h2>Global risk map</h2>
+            <p id="globe-sub">Routes, positions and risk hotspots for every consignment.</p>
+          </div>
+          <div class="globe-controls" role="toolbar" aria-label="Globe controls">
+            <button class="gc-btn active" id="gc-rotate" title="Auto-rotate" aria-pressed="true">⟳</button>
+            <button class="gc-btn" id="gc-reset" title="Reset view">⌖</button>
+            <button class="gc-btn" id="gc-in" title="Zoom in">+</button>
+            <button class="gc-btn" id="gc-out" title="Zoom out">−</button>
+          </div>
+          <aside class="globe-panel" id="globe-panel" aria-label="Consignments and hotspots on the map">
+            <section class="gp-sec">
+              <div class="gp-head"><span>Consignments</span><span class="tag" id="gp-count"></span></div>
+              <div class="seg seg-sm seg-full" id="globe-filter" role="group" aria-label="Filter routes by risk"><button data-band="all" class="active">All</button><button data-band="high">High</button><button data-band="elevated">Elevated</button><button data-band="low">Low</button></div>
+              <div class="gp-list" id="globe-list"></div>
+            </section>
+            <section class="gp-sec">
+              <div class="gp-head"><span>Risk hotspots</span><span class="tag" id="hotspot-count"></span></div>
+              <div class="gp-list gp-hot" id="hotspot-list"></div>
+            </section>
+          </aside>
+          <div class="globe-legend">
+            <div class="gl-row"><span class="gl-line high"></span>High<span class="gl-line elevated"></span>Elevated<span class="gl-line low"></span>Low</div>
+            <div class="gl-row gl-icons">
+              <span class="gl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20c2 1 4 1 6 0s4-1 6 0 4 1 6 0"/><path d="M4 17.5 3 13h18l-2 4.5"/><path d="M6 13V8h12v5"/><path d="M12 8V4"/></svg>Ship</span>
+              <span class="gl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>Air</span>
+              <span class="gl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 4h14v12H1z"/><path d="M15 8h4l4 4v4h-8z"/><circle cx="5.5" cy="18" r="2"/><circle cx="18.5" cy="18" r="2"/></svg>Road</span>
+              <span class="gl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c-4 0-8 .5-8 4v9.5A3.5 3.5 0 0 0 7.5 19L6 20.5V21h12v-.5L16.5 19a3.5 3.5 0 0 0 3.5-3.5V6c0-3.5-4-4-8-4z"/><path d="M4 11h16"/><path d="M12 3v8"/></svg>Rail</span>
+              <span class="gl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 22V4"/><path d="M4 4h13l-2 4 2 4H4"/></svg>Destination</span>
+              <span class="gl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>Hotspot</span>
+            </div>
+          </div>
+          <div class="globe-hint" id="globe-hint">Scroll to zoom: ship, flight and truck icons appear up close · hover places for details</div>
+          <div class="globe-tip" id="globe-tip" role="tooltip"></div>
+          <div class="globe-fallback" id="globe-fallback" hidden></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div><h2>Where the data comes from</h2><p class="muted">Every number in this portal is built from these four public Kaggle datasets.</p></div></div>
+        <div id="data-sources"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div><h2>Recent disruptions on your lanes</h2><p class="muted" id="catch-rate"></p></div></div>
+        <div id="recent-disruptions" class="table-wrap"></div>
+      </div>
+    </section>
+
+    <!-- CONSIGNMENTS -->
+    <section class="view" id="view-consignments">
+      <div class="card">
+        <div class="card-head"><div><h2>Consignment board</h2><p class="muted">Every active consignment, its journey and its disruption risk. Click a consignment to see what it is, how it is loaded and how it must be handled.</p></div>
+          <div class="legend-inline"><span><i class="lg low"></i>Low</span><span><i class="lg elevated"></i>Elevated</span><span><i class="lg high"></i>High</span></div></div>
+        <div class="board-wrap"><div class="board" id="board"></div></div>
+      </div>
+    </section>
+
+    <!-- ACTIONS -->
+    <section class="view" id="view-actions">
+      <div class="card">
+        <div class="card-head"><div><h2>Recommended actions</h2><p class="muted">Mitigations ranked by net benefit: loss avoided minus cost.</p></div></div>
+        <div id="top-actions" class="action-list"></div>
+      </div>
+      <div class="card" id="deployed-card" hidden>
+        <div class="card-head"><div><h2>Deployed through the intelligent workflow</h2><p class="muted">Actions the TransitIQ agent agreed with the warehouse and carried out.</p></div></div>
+        <div id="deployed-log"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div><h2>Warehouse notifications</h2><p class="muted">Messages sent to affected warehouses from this page.</p></div><span class="demo-pill">Demo mode · logged, not emailed</span></div>
+        <div id="notif-log"></div>
+      </div>
+    </section>
+
+    <!-- INTELLIGENT WORKFLOW -->
+    <section class="view" id="view-workflow">
+      <div class="card wf-pick">
+        <div class="wf-pick-row">
+          <div class="wf-pick-txt"><h2>Run a workflow</h2><p class="muted">Pick a recommended action. The TransitIQ agent notifies the warehouse, answers its questions from the data, gets the stakeholder's sign-off and deploys the action.</p></div>
+          <div class="wf-pick-ctl"><select class="input" id="wf-action" aria-label="Action to run"></select><button class="btn btn-primary" id="wf-run">Run workflow</button></div>
+        </div>
+        <div class="wf-runs" id="wf-runs"></div>
+      </div>
+      <div class="wf-grid">
+        <div class="card wf-chat">
+          <div class="wf-chat-head">
+            <div class="wf-parties" id="wf-parties"></div>
+            <span class="demo-pill" id="wf-status">Simulated exchange on live data</span>
+          </div>
+          <div class="wf-thread" id="wf-thread"><div class="empty">Choose an action above and run the workflow.</div></div>
+        </div>
+        <aside class="card wf-rail" aria-label="Agent workflow">
+          <div class="wf-rail-head"><span class="wf-rail-kicker">Agent workflow</span><span class="tag" id="wf-rail-tag">not started</span></div>
+          <ol class="wf-steps" id="wf-steps"></ol>
+          <div id="wf-outcome"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- WHAT-IF -->
+    <section class="view" id="view-whatif">
+      <div class="card wi-csv">
+        <div class="wi-csv-row">
+          <div class="wi-csv-txt"><h2>Check a batch from CSV</h2><p class="muted">Upload shipments to score. If the file includes Disruption_Occurred, each prediction is checked against what really happened.</p></div>
+          <div class="dropzone slim" id="dropzone"><input type="file" id="csv-input" accept=".csv,text/csv" hidden>
+            <span class="dz-ic" aria-hidden="true">⇪</span><span class="dz-t"><span><strong>Drop a CSV here</strong> or <button type="button" class="link" id="csv-browse">browse</button></span><small>Takes the Kaggle shipment file as-is: Shipment_ID, Carrier_Reliability_Score, Geopolitical_Risk_Score, Weather_Condition and more</small></span></div>
+          <a class="btn btn-secondary" href="/api/template.csv">Download template</a>
+        </div>
+        <div id="csv-result"></div>
+      </div>
+      <div class="wi-main">
+        <div class="card wi-form-card">
+          <div class="card-head"><div><h2>Or check one consignment</h2><p class="muted">The same inputs the CSV asks for. The score updates as you type.</p></div></div>
+          <form id="score-form" class="wi-form" autocomplete="off"></form>
+        </div>
+        <div class="card wi-result" id="score-result"><div class="empty">Enter consignment details to see the risk.</div></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="drawer-backdrop" id="drawer-backdrop"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head">
+    <div><div class="eyebrow" id="drawer-eyebrow"></div><h2 id="drawer-title">Consignment</h2><div class="muted" id="drawer-sub"></div></div>
+    <button class="icon-btn" id="drawer-close" aria-label="Close">✕</button>
+  </div>
+  <div class="drawer-body" id="drawer-body"></div>
+</aside>
+
+<div class="modal-backdrop" id="modal-backdrop"></div>
+<div class="modal" id="notify-modal" role="dialog" aria-modal="true" aria-labelledby="nm-title" aria-hidden="true"><div class="modal-card" id="notify-body"></div></div>
+
+<div class="toast" id="toast"></div>
+<script src="/static/vendor/chart.umd.js"></script>
+<script src="/static/vendor/topojson-client.min.js"></script>
+<script src="/static/vendor/globe.gl.min.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>
