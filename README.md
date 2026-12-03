@@ -30,7 +30,7 @@ TransitIQ adds them up. For every active consignment, it:
 4. **Notifies** the affected warehouses with a ready-to-send message.
 5. **Deploys** the action through an agent workflow: it answers the warehouse's questions, gets the stakeholder's sign-off and applies the fix.
 
-Everything in the portal is built from **four public Kaggle datasets**: shipments with a disruption label, the Geopolitical Risk (GPR) index, DataCo's order history and supplier master data. The operator, Northwind Logistics, is a fictional company. Its consignment book is ten real December 2025 shipments from the shipment dataset. Built for **Datathon 2K26** (BDA & CC track).
+Everything in the portal is built from **four public Kaggle datasets**: shipments with a disruption label, the Geopolitical Risk (GPR) index, DataCo's order history and supplier master data. The operator, Northwind Logistics, is a fictional company. Its consignment book is ten real December 2025 shipments from the shipment dataset.
 
 ## Features
 
@@ -210,7 +210,7 @@ TransitIQ/
 ├── app/
 │   ├── main.py              FastAPI app: API routes and web app serving
 │   └── static/              index.html, app.js, styles.css, vendored libraries
-├── TransitIQ/
+├── risklens/
 │   ├── config.py            Paths, feature definitions, risk bands, as-of date
 │   ├── datasets.py          Loads the Kaggle datasets and builds data/processed
 │   ├── features.py          The 5 risk factors
@@ -282,6 +282,10 @@ The Kaggle shipment file's own columns work as-is: `Shipment_ID`, `Origin_Port`,
 - [Natural Earth](https://www.naturalearthdata.com/) via [world-atlas](https://github.com/topojson/world-atlas) for country shapes
 - NASA Blue Marble imagery for the Earth texture
 
+## Author
+
+**Pooja Vaishnavi Penmetsa** — [@poojavaishnavip](https://github.com/poojavaishnavip)
+
 ## License
 
-Released under the [MIT License](LICENSE). The datasets remain under their own licenses on Kaggle.
+Released under the [MIT License](LICENSE) © 2026 Pooja Vaishnavi Penmetsa. The datasets remain under their own licenses on Kaggle.
